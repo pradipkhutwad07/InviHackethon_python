@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from models import Base # Assuming models.py is in the same directory
+from models import Base, User, UserSettings, Item # Import Item model
 import os
 from dotenv import load_dotenv
 
@@ -17,6 +17,7 @@ engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def create_tables():
+    # Base.metadata.create_all(bind=engine) will create all tables defined in models
     Base.metadata.create_all(bind=engine)
 
 def get_db():
