@@ -75,6 +75,12 @@ def login(user_login: UserLogin, db: Session = Depends(get_db)):
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # Update FCM token if provided in login payload
+    if user_login.fcmToken and user.settings:
+        user.settings.fcmToken = user_login.fcmToken
+        db.commit()
+        db.refresh(user) # Refresh to reflect the updated token
+
     # Removed expires_delta as it's not a parameter for create_access_token
     access_token = create_access_token(data={"sub": user.email})
     return {"access_token": access_token, "token_type": "bearer"}

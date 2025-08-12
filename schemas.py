@@ -15,6 +15,7 @@ class UserCreate(UserBase):
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
+    fcmToken: Optional[str] = None # Added fcmToken here
 
 class Token(BaseModel):
     access_token: str
